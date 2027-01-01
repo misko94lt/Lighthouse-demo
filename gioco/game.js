@@ -32,9 +32,9 @@ Tattoo.on({
   section({ x, y, gold, combo, share, grade }) { const c = S.client, v = handPay(S, c.size, c.vip) * share * (gold ? GOLD : 1) * (1 + grade * .25) * (1 + maxTip(S) * combo / COMBO.max); earn(S, v); S.best = Math.max(S.best, combo); if (gold) S.golds++; Sound.section(combo, gold); try { navigator.vibrate?.(gold ? [15, 30, 25] : 12); } catch {}
     say(x, y, (gold ? tr("Golden! ", "D'oro! ") : grade === 2 ? tr("Perfect ", "Perfetta ") : grade ? tr("Clean ", "Pulita ") : "") + "+" + eur(v), gold ? "gold" : ""); bump(); },
   done(c, flow) {
-    const base = handPay(S, c.size, c.vip) * (1 - LIVE), tip = base * maxTip(S) * flow * 2, had = new Set(unlocked(S)), before = stars(S, c.design);
+    const base = handPay(S, c.size, c.vip) * (1 - LIVE), tip = base * maxTip(S) * flow, had = new Set(unlocked(S)), before = stars(S, c.design);
     earn(S, base + tip); S.done++; S.made[c.design] = (S.made[c.design] || 0) + 1; const after = stars(S, c.design), fresh = unlocked(S).filter(id => !had.has(id)); Sound.pay(); try { navigator.vibrate?.(30); } catch {}
-    bump(); picks = makePicks(); if (fresh[0]) picks[0].design = fresh[0]; const d = $("done"), word = flow > .55 ? tr("Masterpiece", "Capolavoro") : flow > .3 ? tr("Beautiful work", "Ottimo lavoro") : tr("Tattoo finished", "Tatuaggio finito"), k = DESIGNS[c.design].st;
+    bump(); picks = makePicks(); if (fresh[0]) picks[0].design = fresh[0]; const d = $("done"), word = flow > .85 ? tr("Masterpiece", "Capolavoro") : flow > .4 ? tr("Beautiful work", "Ottimo lavoro") : tr("Tattoo finished", "Tatuaggio finito"), k = DESIGNS[c.design].st;
     d.innerHTML = `<h2>${word} +${eur(base + tip)}</h2><p>${after > before ? `<span class="st">${ic("star")}</span> ${tr("New star: everything earns 2% more.", "Nuova stella: tutto rende il 2% in più.")} ` : ""}${fresh[0] ? tr(`New design: ${t(DESIGNS[fresh[0]].n)}.`, `Nuovo disegno: ${t(DESIGNS[fresh[0]].n)}.`) : after <= before && k ? `${t(STYLES[k].n)}. ${t(STYLES[k].d)}` : ""}</p><div class="next">${picks.map(pickHTML).join("")}</div>`;
     d.hidden = false; autoT = 0; save();
   } });

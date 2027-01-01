@@ -69,7 +69,7 @@ const Tattoo = (() => {
     state = "ink"; idle = 0; handXY = home();
   }
   function next() {
-    ph++; last = cur = null; const p = phases[ph]; if (!p) { state = "done"; hand.style.opacity = towel.style.opacity = 0; const c = client, my = token; stage.classList.add("shine"); Sound.shine(); setTimeout(() => { if (my === token) { stage.classList.add("fin"); cb.done?.(c, all ? comboSum / all / COMBO.max : 0); } }, 900); return; }
+    ph++; last = cur = null; const p = phases[ph]; if (!p) { state = "done"; hand.style.opacity = towel.style.opacity = 0; const c = client, my = token; stage.classList.add("shine"); Sound.shine(); setTimeout(() => { if (my === token) { stage.classList.add("fin"); cb.done?.(c, all ? Math.min(1, comboSum / (all * (all + 1) / 2)) : 0); } }, 900); return; }
     sec = p.s; const big = sec.list.map((s, i) => i).filter(i => sec.list[i].cells.length > 3); if (p.k !== "wipe" && big.length) sec.gold = big[Math.random() * big.length | 0];
     hand.style.opacity = p.k === "wipe" ? 0 : 1; towel.style.opacity = p.k === "wipe" ? 1 : 0; if (p.k === "wipe") smear(); rect = [0, 0, W, H]; cb.phase?.(p.k, ph, phases.map(q => q.k));
   }
