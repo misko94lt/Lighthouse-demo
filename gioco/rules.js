@@ -1,6 +1,6 @@
 // Le regole del gioco: solo calcoli, niente grafica.
-const newState = () => ({ v: 1, money: 0, run: 0, life: 0, floors: FLOORS.map(() => 0), up: Object.fromEntries(UPGRADES.map(u => [u.id, 0])), machine: 0,
-  made: {}, done: 0, goal: 0, flames: 0, coast: 0, lights: 0, charge: .6, lightLeft: 0, client: null, last: Date.now(), lang: null, mute: false });
+const newState = () => ({ v: 2, money: 0, run: 0, life: 0, floors: FLOORS.map(() => 0), up: Object.fromEntries(UPGRADES.map(u => [u.id, 0])), machine: 0,
+  made: {}, done: 0, goal: 0, flames: 0, coast: 0, lights: 0, best: 0, golds: 0, ships: 0, charge: .6, lightLeft: 0, client: null, last: Date.now(), lang: null, mute: false });
 
 const stars = (s, id) => MASTERY.filter(n => (s.made[id] || 0) >= n).length;
 const starCount = s => Object.keys(DESIGNS).reduce((a, id) => a + stars(s, id), 0);
@@ -19,8 +19,9 @@ const handPay = (s, size, vip) => Math.max(18 * globalMult(s), baseRate(s) * 6) 
 const maxTip = s => .5 + s.up.flow * .15;
 const flamesNow = s => Math.floor(Math.cbrt(s.run / PRESTIGE.at));
 const flamesAt = n => PRESTIGE.at * n ** 3;
+// Un disegno si apre con il livello del piano; il secondo di ogni stile dopo aver fatto il primo.
+const STYLE_DESIGNS = Object.fromEntries(Object.keys(STYLES).map(k => [k, Object.keys(DESIGNS).filter(id => DESIGNS[id].st === k)]));
+const styleOpen = (s, k) => s.floors[STYLES[k].f] >= STYLES[k].lv;
+const designUnlocked = (s, id) => { const k = DESIGNS[id].st; return !k || styleOpen(s, k) && (STYLE_DESIGNS[k][0] === id || (s.made[STYLE_DESIGNS[k][0]] || 0) > 0); };
 const unlocked = s => Object.keys(DESIGNS).filter(id => designUnlocked(s, id));
-const designFloor = id => FLOORS.findIndex(f => f.style && f.style === DESIGNS[id].st);
-const designLevel = id => { const st = DESIGNS[id].st; return st && !STARTERS.includes(id) ? DESIGN_LEVELS[Object.keys(DESIGNS).filter(k => DESIGNS[k].st === st).indexOf(id)] : 0; };
-const designUnlocked = (s, id) => STARTERS.includes(id) || s.floors[designFloor(id)] >= designLevel(id);
 function earn(s, v) { s.money += v; s.run += v; s.life += v; }

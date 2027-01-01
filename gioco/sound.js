@@ -16,6 +16,9 @@ const Sound = (() => {
   return { start,
     mute(m) { muted = m; if (master) master.gain.value = m ? 0 : 1; },
     buzz(on) { if (buzz) buzz.gain.setTargetAtTime(on ? .1 : 0, ac.currentTime, on ? .02 : .05); },
+    // note di una scala che sale con la serie
+    section(n, gold) { const P = [0, 2, 4, 7, 9], k = Math.min(n, 15) - 1, hz = 392 * 2 ** ((P[k % 5] + 12 * (k / 5 | 0)) / 12); tone(hz, 0, .35, .1, "triangle"); tone(hz * 2, .02, .25, .035); if (gold) [1, 1.25, 1.5, 2].forEach((q, i) => tone(hz * q, .06 + i * .06, .5, .06)); },
+    tap() { tone(260 + Math.random() * 60, 0, .07, .05, "triangle"); }, shine() { [1047, 1319, 1568].forEach((h, i) => tone(h, i * .09, .7, .04)); },
     buy() { tone(330, 0, .12, .08, "triangle"); tone(495, .05, .16, .07, "triangle"); },
     pay() { [523, 659, 784, 1047].forEach((h, i) => tone(h, i * .07, .5, .07)); },
     unlock() { [392, 523, 659, 784].forEach((h, i) => tone(h, i * .1, .9, .08, "triangle")); },
