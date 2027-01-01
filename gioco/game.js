@@ -23,14 +23,14 @@ function brushSize() { if (S.client) Tattoo.setBrush(21 * (1 + S.up.needle * .12
 function showClient() { const c = S.client; if (!c) return; $("client").classList.toggle("vip", c.vip); set($("cName"), c.name + (c.vip ? " · VIP" : "")); set($("cWhat"), `${styleName(c.design)}: ${t(DESIGNS[c.design].n)}`); }
 Tattoo.helper = () => S.up.helper;
 const PHASE = { line: ["Lines", "Linee"], fill: ["Shade & colour", "Ombre e colore"], wipe: ["Clean", "Pulizia"] };
-const HINT = { line: ["Trace the violet stencil", "Ripassa lo stencil viola"], fill: ["Now fill it in", "Adesso riempi"], wipe: ["Wipe the skin clean", "Pulisci la pelle"] };
+const HINT = { line: ["Follow the bright line", "Segui la linea luminosa"], fill: ["Shade: each pass gets darker", "Sfuma: ogni passata scurisce"], wipe: ["Wipe the skin clean", "Pulisci la pelle"] };
 let nowPhase = "line", autoT = 0;
 function say(x, y, txt, cls = "") { const v = $("v-tattoo"); if (v.querySelectorAll(".pop").length > 7) v.querySelector(".pop").remove(); const p = document.createElement("div"); p.className = "pop " + cls; p.textContent = txt; p.style.left = Math.max(50, Math.min(v.clientWidth - 50, x)) + "px"; p.style.top = Math.max(150, y) + "px"; v.append(p); setTimeout(() => p.remove(), 1300); }
 Tattoo.on({
   phase(k, i, all) { nowPhase = k; $("steps").innerHTML = all.map((q, j) => `<span class="${j < i ? "ok" : j === i ? "on" : ""}">${t(PHASE[q])}</span>`).join(""); const h = $("hint"); h.textContent = t(HINT[k]); h.classList.remove("go"); h.offsetWidth; h.classList.add("go"); },
   // ogni zona completata paga subito; quella d'oro paga 5 volte tanto
-  section({ x, y, gold, combo, share }) { const c = S.client, v = handPay(S, c.size, c.vip) * share * (gold ? GOLD : 1) * (1 + maxTip(S) * combo / COMBO.max); earn(S, v); S.best = Math.max(S.best, combo); if (gold) S.golds++; Sound.section(combo, gold); try { navigator.vibrate?.(gold ? [15, 30, 25] : 12); } catch {}
-    say(x, y, (gold ? tr("Golden! ", "D'oro! ") : "") + "+" + eur(v), gold ? "gold" : ""); bump(); },
+  section({ x, y, gold, combo, share, grade }) { const c = S.client, v = handPay(S, c.size, c.vip) * share * (gold ? GOLD : 1) * (1 + grade * .25) * (1 + maxTip(S) * combo / COMBO.max); earn(S, v); S.best = Math.max(S.best, combo); if (gold) S.golds++; Sound.section(combo, gold); try { navigator.vibrate?.(gold ? [15, 30, 25] : 12); } catch {}
+    say(x, y, (gold ? tr("Golden! ", "D'oro! ") : grade === 2 ? tr("Perfect ", "Perfetta ") : grade ? tr("Clean ", "Pulita ") : "") + "+" + eur(v), gold ? "gold" : ""); bump(); },
   done(c, flow) {
     const base = handPay(S, c.size, c.vip) * (1 - LIVE), tip = base * maxTip(S) * flow * 2, had = new Set(unlocked(S)), before = stars(S, c.design);
     earn(S, base + tip); S.done++; S.made[c.design] = (S.made[c.design] || 0) + 1; const after = stars(S, c.design), fresh = unlocked(S).filter(id => !had.has(id)); Sound.pay(); try { navigator.vibrate?.(30); } catch {}

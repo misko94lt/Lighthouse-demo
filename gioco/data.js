@@ -84,8 +84,8 @@ const DESIGNS = {
 const MASTERY = [1, 3, 8];                  // tatuaggi a mano per 1, 2, 3 stelle
 const STAR_BONUS = .02;                     // ogni stella: +2% a tutto
 // Il tatuaggio a mano: sezioni per fase secondo la grandezza, e quanta parte del prezzo arriva durante il lavoro
-const SECTIONS = { line: [7, 10, 13], fill: [5, 7, 9], wipe: [3, 4, 5] };
-const LIVE = .6, GOLD = 5, COMBO = { time: 2, max: 20 };
+const SECTIONS = { line: [5, 8, 11], fill: [4, 6, 8], wipe: [3, 4, 5] };
+const LIVE = .6, GOLD = 5, COMBO = { time: 2.5, max: 20 };
 const SHIP = { every: [70, 130], stay: 14, sec: 60 }; // la nave di passaggio: regala 60 secondi di guadagno
 
 // Zone del corpo: c = centro del disegno sulla foto, s = grandezza, bend = curvatura, dark = pelle scura
@@ -106,7 +106,7 @@ const SIZES = [
 
 // Potenziamenti: cost × mult^livello
 const UPGRADES = [
-  { id: "needle",  cost: 45,   mult: 2.3, max: 14, n: ["Wider needles", "Aghi più larghi"], d: ["Every section closes sooner", "Ogni zona si completa prima"], v: l => "+" + l * 12 + "%" },
+  { id: "needle",  cost: 45,   mult: 2.3, max: 14, n: ["Wider needles", "Aghi più larghi"], d: ["Easier lines, wider shading", "Linee più facili, ombre più larghe"], v: l => "+" + l * 12 + "%" },
   { id: "ink",     cost: 80,   mult: 2.4, max: 25, n: ["Better ink", "Inchiostro migliore"], d: ["Your own tattoos pay more", "I tatuaggi fatti da te rendono di più"], v: l => "+" + l * 20 + "%" },
   { id: "flow",    cost: 350,  mult: 3.0, max: 8,  n: ["Steady hand", "Mano ferma"], d: ["Combos give bigger tips", "Le serie danno mance più alte"], v: l => "+" + (50 + l * 15) + "%" },
   { id: "helper",  cost: 900,  mult: 3.2, max: 12, n: ["Second pair of hands", "Un paio di mani in più"], d: ["Inks and calls clients when you stop", "Tatua e chiama i clienti quando ti fermi"], v: l => l ? l + "×" : "0" },

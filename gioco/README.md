@@ -12,6 +12,7 @@ Si apre con `index.html` da un sito (non facendo doppio clic sul file: il browse
 | `game.js` | Schermate e salvataggio |
 | `sound.js` | Suoni |
 | `style.css` | Grafica |
+| `strokes.js` | I tratti da seguire con l'ago |
 | `thumbs.js` | Miniature dei disegni |
 | `img/` | Immagini 3D e disegni |
 

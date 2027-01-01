@@ -14,8 +14,8 @@ const maxBuy = (s, i) => Math.max(0, Math.floor(Math.log(1 + s.money * (GROWTH -
 const upCost = (s, u) => u.cost * u.mult ** s.up[u.id];
 const lightTime = s => 30 + s.up.lamp * 6;
 const offlineHours = s => 2 + s.up.off * 2;
-// Un tatuaggio fatto a mano vale una base fissa oppure 6 secondi di guadagno del faro, la più alta.
-const handPay = (s, size, vip) => Math.max(18 * globalMult(s), baseRate(s) * 6) * (1 + s.up.ink * .2) * MACHINES[s.machine].k * SIZES[size].k * (vip ? 4 : 1) * (s.lightLeft > 0 ? 1.5 : 1);
+// Un tatuaggio fatto a mano vale una base fissa oppure 7,5 secondi di guadagno del faro, la più alta.
+const handPay = (s, size, vip) => Math.max(22 * globalMult(s), baseRate(s) * 7.5) * (1 + s.up.ink * .2) * MACHINES[s.machine].k * SIZES[size].k * (vip ? 4 : 1) * (s.lightLeft > 0 ? 1.5 : 1);
 const maxTip = s => .5 + s.up.flow * .15;
 const flamesNow = s => Math.floor(Math.cbrt(s.run / PRESTIGE.at));
 const flamesAt = n => PRESTIGE.at * n ** 3;
