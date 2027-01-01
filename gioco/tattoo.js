@@ -42,7 +42,7 @@ const Tattoo = (() => {
   async function load(c, slide) {
     const my = ++token; client = c; state = "loading"; stage.classList.remove("shine"); if (!slide) stage.classList.remove("fin"); down = false; Sound.buzz(false); parts = []; blooms = [];
     if (slide) { stage.classList.add("out"); await new Promise(r => setTimeout(r, 340)); }
-    const one = DESIGNS[c.design].one; let art, line; try { [art, line] = await Promise.all([img(`img/ink/${c.design}.webp`), img(`img/ink/${c.design}-l.webp`), img(`img/skin-${c.part}.webp`)]); } catch { if (my === token) setTimeout(() => my === token && load(c), 2500); return; }
+    const one = DESIGNS[c.design].one; let art, line; try { [art, line] = await Promise.all([img(`img/ink/${c.design}.webp`), one ? null : img(`img/ink/${c.design}-l.webp`), img(`img/skin-${c.part}.webp`)]); } catch { if (my === token) setTimeout(() => my === token && load(c), 2500); return; }
     if (my !== token) return;
     part = c.part; size = c.size; const P = PARTS[part]; $("skin").src = `img/skin-${part}.webp`; layout();
     const s = Math.min(P.s, view.clientWidth ? view.clientWidth * .94 / box.w : 1), dark = P.dark;
