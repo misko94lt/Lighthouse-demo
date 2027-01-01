@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Lighthouse: Ink &amp; Light</title>
+<meta name="claude:search" content="An idle, incremental tattoo game set in a lighthouse. The player inks tattoos by hand on realistic skin with a finger or mouse, hires artists floor by floor, lights the lamp for a boost, collects 60 designs in 30 tattoo styles and moves to new coasts. Dark night look with rendered 3D rooms. Clicker, tycoon, English and Italian.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f13">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <button id="menuBtn" aria-label="Menu"><img src="img/logo.webp" alt="The Lighthouse"></button>
+    <div id="purse"><b id="money">€0</b><span id="rate"></span></div>
+    <button id="lightBtn"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle id="ring" cx="22" cy="22" r="19" pathLength="100"/></svg><i id="lightIcon"></i><span id="lightTxt"></span></button>
+  </header>
+  <button id="goal"><span id="goalTxt"></span><b id="goalGo"></b><i id="goalBar"></i></button>
+
+  <main>
+    <section id="v-tattoo" class="view">
+      <div id="stage"><img id="skin" alt=""><canvas id="ink" width="630" height="735"></canvas><canvas id="wet" width="630" height="735"></canvas><i id="sheen"></i></div>
+      <div id="shade"></div>
+      <canvas id="fx"></canvas>
+      <img id="hand" alt="" draggable="false"><img id="towel" src="img/towel.webp" alt="" draggable="false">
+      <div id="client"><div><b id="cName"></b><span id="cWhat"></span></div><b id="cPay"></b></div>
+      <div id="hint"></div>
+      <div id="combo" hidden><b id="comboN"></b><span id="comboT"></span><div><i id="comboB"></i></div></div>
+      <div id="steps"></div><div id="track"><i id="prog"></i></div>
+      <div id="done" hidden></div>
+    </section>
+    <section id="v-tower" class="view" hidden><div id="tower"></div></section>
+    <section id="v-up" class="view page" hidden></section>
+    <section id="v-book" class="view page" hidden></section>
+  </main>
+
+  <nav id="tabs"></nav>
+  <button id="ship" hidden><img src="img/ship.webp" alt=""></button>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal" hidden></div>
+  <div id="title">
+    <img src="img/ext-full.webp" alt="" id="titleImg"><canvas id="titleBeam"></canvas>
+    <div id="titleTop"><img src="img/logo.webp" alt=""><h1>The Lighthouse</h1></div>
+    <div id="titleEnd"><p id="titleSub"></p><button id="play" class="btn"></button><button id="langBtn" class="link"></button></div>
+  </div>
+</div>
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="thumbs.js"></script>
+<script src="strokes.js"></script>
+<script src="rules.js"></script>
+<script src="sound.js"></script>
+<script src="tattoo.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
